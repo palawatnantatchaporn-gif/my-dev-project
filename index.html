@@ -1,11 +1,13 @@
-
 <!DOCTYPE html>
-<html lang="en">
+<html lang="th">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>MySite</title>
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -15,21 +17,28 @@
             <a href="#">MySite</a>
         </div>
 
+        <button class="menu-toggle" aria-label="เปิดเมนู" aria-expanded="false">☰</button>
+
         <ul class="menu">
-            <li><a href="#">Home</a></li>
+            <li><a href="#" class="active">Home</a></li>
             <li><a href="#">About</a></li>
             <li><a href="#">Blog</a></li>
             <li><a href="#">Contact</a></li>
         </ul>
     </nav>
 
-    <header>
-        <div>
-            <h3>Hello Github</h3>
-            <p>Lorem ipsum dolor sit amet consectetur, adipisicing elit. Eaque qui ipsa nesciunt, neque deserunt corrupti culpa ipsum optio eum placeat consectetur laboriosam quos omnis facilis adipisci. Illo ad ullam nam.</p>
-        </div>
-</header>
+    <header class="hero">
+        <h1>ยินดีต้อนรับสู่เว็บไซต์ของฉัน</h1>
+        <p>พื้นที่เล็ก ๆ สำหรับเรื่องราว ผลงาน และไอเดียใหม่ ๆ</p>
+    </header>
 
-
+    <script>
+        const toggle = document.querySelector(".menu-toggle");
+        const menu = document.querySelector(".menu");
+        toggle.addEventListener("click", () => {
+            const open = menu.classList.toggle("open");
+            toggle.setAttribute("aria-expanded", open);
+        });
+    </script>
 </body>
 </html>

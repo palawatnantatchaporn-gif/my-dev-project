@@ -1,3 +1,12 @@
+:root {
+    --navy: #0b1b33;
+    --navy-soft: #16294a;
+    --mint: #2dd4bf;
+    --paper: #f3f6fa;
+    --ink: #0f172a;
+    --muted: #5b6b82;
+    --radius: 999px;
+}
 
 * {
     margin: 0;
@@ -5,44 +14,163 @@
     box-sizing: border-box;
 }
 
-nav {
-    background-color: #333;
-    padding: 1rem;
-    display: flex;
-    justify-content: space-between;
+html {
+    scroll-behavior: smooth;
+}
 
-    & .logo {
-        & a {
-            color: #fff;
-            text-decoration: none;
+body {
+    font-family: "Prompt", system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+}
+
+a:focus-visible,
+button:focus-visible {
+    outline: 3px solid var(--mint);
+    outline-offset: 3px;
+}
+
+/* ---------- Navbar ---------- */
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.9rem clamp(1rem, 5vw, 3rem);
+    background: rgba(11, 27, 51, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+
+    & .logo a {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.6rem;
+        color: #fff;
+        text-decoration: none;
+        font-size: 1.35rem;
+        font-weight: 600;
+        letter-spacing: 0.01em;
+
+        &::before {
+            content: "";
+            width: 0.8rem;
+            height: 0.8rem;
+            border-radius: 50%;
+            background: var(--mint);
+            box-shadow: 0 0 0 4px rgba(45, 212, 191, 0.25);
         }
     }
 
     & .menu {
         display: flex;
+        align-items: center;
+        gap: 0.25rem;
         list-style: none;
 
-        & li {
-            margin: 0 1rem;
+        & li a {
+            position: relative;
+            display: block;
+            padding: 0.5rem 1rem;
+            color: #cbd5e1;
+            text-decoration: none;
+            font-weight: 400;
+            border-radius: var(--radius);
+            transition: color 0.2s, background-color 0.2s;
 
-            & a {
+            &:hover {
                 color: #fff;
-                text-decoration: none;
+                background: var(--navy-soft);
+            }
+
+            &.active {
+                color: var(--navy);
+                background: var(--mint);
+                font-weight: 500;
+            }
+        }
+
+        /* ปุ่มสุดท้ายเป็นปุ่มเด่น */
+        & li:last-child a:not(.active) {
+            margin-left: 0.5rem;
+            color: var(--mint);
+            border: 1px solid var(--mint);
+
+            &:hover {
+                background: var(--mint);
+                color: var(--navy);
+            }
+        }
+    }
+
+    & .menu-toggle {
+        display: none;
+        background: none;
+        border: 0;
+        color: #fff;
+        font-size: 1.6rem;
+        cursor: pointer;
+        padding: 0.25rem 0.5rem;
+    }
+}
+
+/* ---------- Hero ---------- */
+.hero {
+    max-width: 44rem;
+    margin: 0 auto;
+    padding: clamp(4rem, 14vw, 9rem) 1.5rem;
+
+    & h1 {
+        font-size: clamp(2.2rem, 6vw, 3.6rem);
+        line-height: 1.15;
+        color: var(--navy);
+        font-weight: 600;
+    }
+
+    & p {
+        margin-top: 1.2rem;
+        max-width: 34rem;
+        color: var(--muted);
+        font-size: 1.1rem;
+    }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 700px) {
+    nav {
+        flex-wrap: wrap;
+
+        & .menu-toggle {
+            display: block;
+        }
+
+        & .menu {
+            display: none;
+            width: 100%;
+            flex-direction: column;
+            align-items: stretch;
+            padding-top: 0.75rem;
+
+            &.open {
+                display: flex;
+            }
+
+            & li:last-child a:not(.active) {
+                margin: 0.4rem 0 0;
+                text-align: center;
             }
         }
     }
 }
 
-header {
-    background-color: burlywood;
-    text-align: center;
-    height: 400px;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    color: #fff;
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
 
-    & h3 {
-        font-size: 4rem;
+    nav .menu li a {
+        transition: none;
     }
 }
